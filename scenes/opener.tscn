@@ -1,41 +1,168 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://scripts/presenter.gd" id="1_opener"]
+[ext_resource type="Script" path="res://scripts/rogue_look.gd" id="2_look"]
+[ext_resource type="Script" path="res://scripts/reach_ring.gd" id="3_ring"]
+[ext_resource type="Script" path="res://scripts/deck_hud.gd" id="4_hud"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_adventurers/Rogue.glb" id="5_rogue"]
+[ext_resource type="PackedScene" path="res://assets/quaternius_ultimate_platformer/Cube_Crate.gltf" id="6_crate"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Floor_Prototype.gltf" id="7_floor"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Wall.gltf" id="8_wall"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Barrel_A.gltf" id="9_barrel"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Box_B.gltf" id="10_box"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/target_stand_A.gltf" id="11_stand"]
 
+[sub_resource type="ProceduralSkyMaterial" id="SkyPaint"]
+sky_top_color = Color(0.24, 0.34, 0.68, 1)
+sky_horizon_color = Color(0.64, 0.64, 0.88, 1)
+ground_bottom_color = Color(0.137, 0.11, 0.216, 1)
+ground_horizon_color = Color(0.4, 0.34, 0.58, 1)
+ground_curve = 0.06
+sun_angle_max = 20.0
+[sub_resource type="Sky" id="SkyDome"]
+sky_material = SubResource("SkyPaint")
 [sub_resource type="Environment" id="R1"]
-background_mode = 1
-ambient_light_source = 2
-ambient_light_energy = 0.55
-ambient_light_color = Color(0.62, 0.66, 0.72, 1)
-[sub_resource type="BoxMesh" id="R2"]
-size = Vector3(16, 1, 16)
+background_mode = 2
+sky = SubResource("SkyDome")
+ambient_light_source = 3
+ambient_light_energy = 0.9
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.5
+fog_enabled = true
+fog_light_color = Color(0.62, 0.6, 0.8, 1)
+fog_density = 0.006
+fog_sky_affect = 0.0
 [sub_resource type="BoxShape3D" id="R3"]
 size = Vector3(16, 1, 16)
 [sub_resource type="CapsuleShape3D" id="R4"]
 radius = 0.4
 height = 1.7
-[sub_resource type="BoxMesh" id="R5"]
+[sub_resource type="BoxShape3D" id="WallBack"]
+size = Vector3(16, 4, 0.5)
+[sub_resource type="BoxShape3D" id="WallSide"]
+size = Vector3(0.5, 4, 8)
+[sub_resource type="BoxShape3D" id="PropBox"]
+size = Vector3(2.2, 1, 1.4)
+[sub_resource type="BoxShape3D" id="CrateBox"]
 size = Vector3(1, 1, 1)
 
 [node name="Opener" type="Node3D"]
 script = ExtResource("1_opener")
 [node name="SunLamp" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-48, 32, 0)
+rotation_degrees = Vector3(-52, 38, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
 [node name="SkyFill" type="WorldEnvironment" parent="."]
 environment = SubResource("R1")
 [node name="Deck" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-[node name="DeckMesh" type="MeshInstance3D" parent="Deck"]
-mesh = SubResource("R2")
 [node name="DeckHit" type="CollisionShape3D" parent="Deck"]
 shape = SubResource("R3")
+[node name="DeckMesh" type="Node3D" parent="Deck"]
+[node name="Tile1" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -6, 0, -6)
+[node name="Tile2" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -6, 0, -2)
+[node name="Tile3" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -6, 0, 2)
+[node name="Tile4" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -6, 0, 6)
+[node name="Tile5" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -2, 0, -6)
+[node name="Tile6" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -2, 0, -2)
+[node name="Tile7" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -2, 0, 2)
+[node name="Tile8" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -2, 0, 6)
+[node name="Tile9" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 2, 0, -6)
+[node name="Tile10" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 2, 0, -2)
+[node name="Tile11" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 2, 0, 2)
+[node name="Tile12" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 2, 0, 6)
+[node name="Tile13" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 6, 0, -6)
+[node name="Tile14" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 6, 0, -2)
+[node name="Tile15" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 6, 0, 2)
+[node name="Tile16" parent="Deck/DeckMesh" instance=ExtResource("7_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 6, 0, 6)
+[node name="Fence" type="StaticBody3D" parent="."]
+[node name="BackHit" type="CollisionShape3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -7.75)
+shape = SubResource("WallBack")
+[node name="WestHit" type="CollisionShape3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.75, 2, -4)
+shape = SubResource("WallSide")
+[node name="EastHit" type="CollisionShape3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 2, -4)
+shape = SubResource("WallSide")
+[node name="PropHit" type="CollisionShape3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.5, -6.6)
+shape = SubResource("PropBox")
+[node name="PropHit2" type="CollisionShape3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.5, -6.6)
+shape = SubResource("PropBox")
+[node name="Wall1" parent="Fence" instance=ExtResource("8_wall")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -6, 0, -7.75)
+[node name="Wall2" parent="Fence" instance=ExtResource("8_wall")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -2, 0, -7.75)
+[node name="Wall3" parent="Fence" instance=ExtResource("8_wall")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 2, 0, -7.75)
+[node name="Wall4" parent="Fence" instance=ExtResource("8_wall")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 6, 0, -7.75)
+[node name="Wall5" parent="Fence" instance=ExtResource("8_wall")]
+transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, -7.75, 0, -6)
+[node name="Wall6" parent="Fence" instance=ExtResource("8_wall")]
+transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, 7.75, 0, -6)
+[node name="Wall7" parent="Fence" instance=ExtResource("8_wall")]
+transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, -7.75, 0, -2)
+[node name="Wall8" parent="Fence" instance=ExtResource("8_wall")]
+transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, 7.75, 0, -2)
+[node name="Barrel1" parent="Fence" instance=ExtResource("9_barrel")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -6.8, 0.5, -6.8)
+[node name="Barrel2" parent="Fence" instance=ExtResource("9_barrel")]
+transform = Transform3D(0.86603, 0, 0.5, 0, 1.0, 0, -0.5, 0, 0.86603, -5.7, 0.5, -6.9)
+[node name="Barrel3" parent="Fence" instance=ExtResource("9_barrel")]
+transform = Transform3D(0.98481, 0, 0.17365, 0, 1.0, 0, -0.17365, 0, 0.98481, -6.6, 1.5, -6.9)
+[node name="Box1" parent="Fence" instance=ExtResource("10_box")]
+transform = Transform3D(1.77265, 0, 0.31257, 0, 1.8, 0, -0.31257, 0, 1.77265, 6.6, 0, -6.6)
+[node name="Box2" parent="Fence" instance=ExtResource("10_box")]
+transform = Transform3D(1.73867, 0, -0.46587, 0, 1.8, 0, 0.46587, 0, 1.73867, 5.6, 0, -6.8)
+[node name="Box3" parent="Fence" instance=ExtResource("10_box")]
+transform = Transform3D(1.47447, 0, 1.03244, 0, 1.8, 0, -1.03244, 0, 1.47447, 6.4, 0.72, -6.7)
+[node name="TargetStand" parent="." instance=ExtResource("11_stand")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, -6.4)
+[node name="ReachRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -4)
+script = ExtResource("3_ring")
 [node name="Walker" type="CharacterBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 [node name="WalkerHit" type="CollisionShape3D" parent="Walker"]
 shape = SubResource("R4")
-[node name="CrateMark" type="MeshInstance3D" parent="."]
+[node name="Look" type="Node3D" parent="Walker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.85, 0)
+script = ExtResource("2_look")
+[node name="Rogue" parent="Walker/Look" instance=ExtResource("5_rogue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+[node name="CrateMark" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -4)
-mesh = SubResource("R5")
+[node name="CrateArt" parent="CrateMark" instance=ExtResource("6_crate")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+[node name="CrateHit" type="StaticBody3D" parent="CrateMark"]
+[node name="CrateShape" type="CollisionShape3D" parent="CrateMark/CrateHit"]
+shape = SubResource("CrateBox")
 [node name="ChaseEye" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 6)
 current = true
+fov = 70.0
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud")

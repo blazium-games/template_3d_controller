@@ -1,8 +1,40 @@
 # Controller
 
+![Controller](https://raw.githubusercontent.com/blazium-games/template_3d_controller/master/docs/media/header.png)
+
+![Controller screenshot](https://raw.githubusercontent.com/blazium-games/template_3d_controller/master/docs/media/screenshot.png)
+
+[Watch the preview (MP4)](https://github.com/blazium-games/template_3d_controller/blob/master/docs/media/preview.mp4)
+
 Orbit a walker and take one shot at a crate. Shots outside range do nothing.
 
 Follow-on scene: `scenes/yard.tscn`.
+
+## What you get
+
+- A walled 3D deck built from KayKit Prototype Bits, with a crossbow-carrying KayKit Rogue as the walker (a `CharacterBody3D` capsule; idle, run, jump, and throw clips), a wooden crate, and an orbit camera that follows the walker. Walking is relative to the view.
+- One shot (one bolt). If the walker is within 12 m of the crate, the bolt flies, the crate bursts into chips with a small screen shake, and the game moves on to the yard. From farther away the shot is refused, the reach ring on the deck flashes, and you keep your bolt.
+- A HUD in the Hub colours (m5x7 font): bolts left, the distance to the crate in green (in reach) or red (too far), a notice line for every outcome, a pause veil, and a "Made with Blazium" line.
+- Quiet sound effects for the leap, the shot, the hit, a refused shot, pausing, and the refill in the yard.
+- The rules live in one plain script with Autowork tests, so you can change them without opening a window.
+
+## How to play
+
+- WASD walks (relative to the view). Space leaps.
+- Q and E, the right stick, or dragging with the right mouse button orbits the view around the walker. The right stick and a mouse drag also tilt it.
+- F or left click shoots at the crate. Walk close first: the dashed ring on the deck is the 12 m reach, and the far front corners are outside it.
+- Escape pauses and resumes.
+- Landing the shot loads `scenes/yard.tscn`, the follow-on scene where your next crate goes. It shows the bolt refill.
+
+## Where to start editing
+
+- `scripts/rules.gd`: reach, rounds, and when the yard opens.
+- `scripts/presenter.gd`: input, the orbit view, walking speed, leap height, shot feedback, sounds, and the scene change.
+- `scripts/rogue_look.gd`: the walker's model, animation clips, and crossbow. `scripts/deck_hud.gd`: the HUD. `scripts/reach_ring.gd`: the dashed reach ring. `scripts/yard_look.gd`: the yard's refill display.
+- `scenes/opener.tscn`: the deck, walker (`Walker/Look/Rogue`), crate (`CrateMark`), reach ring, and camera (`ChaseEye`). `scenes/yard.tscn`: the follow-on scene.
+- `assets/`: the CC0 art, sounds, and font. See [Credits](#credits).
+- `tests/gdscript/test_loop.gd`: add a test when you add a rule.
+- `tools/capture/capture.tscn`: plays a scripted demo, prints PASS or FAIL for each step, and made the preview video. Play it from the editor to check the loop still works. Set `DEMO_NO_CAPTIONS=1` to record without the caption bar.
 
 ## Open
 
@@ -16,7 +48,7 @@ Open this folder and press Play. The main scene is `scenes/opener.tscn`.
 
 ## Controls
 
-WASD or the left stick moves. Space or the south gamepad button leaps. Escape or Start pauses. F, left click, or the west gamepad button is the primary action.
+WASD or the d-pad moves. Space or the south gamepad button leaps. Escape or Start pauses. F, left click, or the west gamepad button is the primary action. Q/E, the right stick, or a right-button mouse drag orbits the view (actions `orbit_left`, `orbit_right`, `orbit_up`, `orbit_down`).
 
 ## Tests
 
@@ -38,6 +70,14 @@ Game MCP tools: `read_controller, reset_controller, set_halt, exercise_controlle
 ## Blazium Games
 
 [Blazium Games](https://blazium.games) is a separate store, operated by Divine Games, Inc. It is the platform for playing and publishing games, applications, mods, and assets. A game on that store does not have to be made with the Blazium engine, and the engine does not require that store. `chauffeur` is the only upload tool for Blazium Games. Docs are at [docs.blazium.games](https://docs.blazium.games).
+
+## Publish on Blazium Games
+
+Games made from this starter can be published on [Blazium Games](https://blazium.games). Publishing docs are at [docs.blazium.games](https://docs.blazium.games). Upload builds with `chauffeur`, the `@blazium-games/cli` package. The Blazium engine and the Blazium Games store are independent: a game on the store does not have to use the engine, and the engine does not require the store.
+
+## Credits
+
+Art, sounds, and the font are CC0 packs from itch.io: KayKit Adventurers and Prototype Bits (Kay Lousberg), Quaternius Ultimate Platformer Pack, Pixel-boy's Ninja Adventure sounds, and the m5x7 font (Daniel Linssen). The full list of files is in [assets/CREDITS.md](assets/CREDITS.md).
 
 ## Community
 
