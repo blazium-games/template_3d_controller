@@ -1,32 +1,96 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=13 format=3]
 
+[ext_resource type="Script" path="res://scripts/yard_look.gd" id="1_yard"]
+[ext_resource type="Script" path="res://scripts/deck_hud.gd" id="2_hud"]
+[ext_resource type="PackedScene" path="res://assets/quaternius_ultimate_platformer/Cube_Crate.gltf" id="3_crate"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Floor_Prototype.gltf" id="4_floor"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_adventurers/arrow_crossbow.gltf" id="5_bolt"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/target_stand_A.gltf" id="6_stand"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyPaint"]
+sky_top_color = Color(0.24, 0.34, 0.68, 1)
+sky_horizon_color = Color(0.64, 0.64, 0.88, 1)
+ground_bottom_color = Color(0.137, 0.11, 0.216, 1)
+ground_horizon_color = Color(0.4, 0.34, 0.58, 1)
+ground_curve = 0.06
+sun_angle_max = 20.0
+[sub_resource type="Sky" id="SkyDome"]
+sky_material = SubResource("SkyPaint")
 [sub_resource type="Environment" id="R1"]
-background_mode = 1
-ambient_light_source = 2
-ambient_light_energy = 0.55
-ambient_light_color = Color(0.62, 0.66, 0.72, 1)
-
-[sub_resource type="BoxMesh" id="R2"]
-size = Vector3(10, 0.2, 10)
+background_mode = 2
+sky = SubResource("SkyDome")
+ambient_light_source = 3
+ambient_light_energy = 0.9
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.5
+fog_enabled = true
+fog_light_color = Color(0.62, 0.6, 0.8, 1)
+fog_density = 0.006
+fog_sky_affect = 0.0
 [sub_resource type="BoxShape3D" id="R3"]
-size = Vector3(10, 0.2, 10)
-[sub_resource type="BoxMesh" id="R4"]
-size = Vector3(1, 1, 1)
+size = Vector3(12, 0.2, 12)
+[sub_resource type="StandardMaterial3D" id="HaloPaint"]
+shading_mode = 0
+albedo_color = Color(0.678, 0.255, 0.871, 1)
+emission_enabled = true
+emission = Color(0.678, 0.255, 0.871, 1)
+emission_energy_multiplier = 2.0
+[sub_resource type="TorusMesh" id="HaloRing"]
+material = SubResource("HaloPaint")
+inner_radius = 0.9
+outer_radius = 1.05
 
 [node name="Follow" type="Node3D"]
+script = ExtResource("1_yard")
 [node name="SunLamp" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-48, 32, 0)
+rotation_degrees = Vector3(-52, 38, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.15
+shadow_enabled = true
 [node name="SkyFill" type="WorldEnvironment" parent="."]
 environment = SubResource("R1")
 [node name="RigEye" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 8)
 current = true
+fov = 60.0
 [node name="Deck" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-[node name="DeckMesh" type="MeshInstance3D" parent="Deck"]
-mesh = SubResource("R2")
 [node name="DeckHit" type="CollisionShape3D" parent="Deck"]
 shape = SubResource("R3")
-[node name="YardCrate" type="MeshInstance3D" parent="."]
+[node name="DeckMesh" type="Node3D" parent="Deck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+[node name="Tile1" parent="Deck/DeckMesh" instance=ExtResource("4_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -4, 0, -4)
+[node name="Tile2" parent="Deck/DeckMesh" instance=ExtResource("4_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -4, 0, 0)
+[node name="Tile3" parent="Deck/DeckMesh" instance=ExtResource("4_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -4, 0, 4)
+[node name="Tile4" parent="Deck/DeckMesh" instance=ExtResource("4_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, -4)
+[node name="Tile5" parent="Deck/DeckMesh" instance=ExtResource("4_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, 0)
+[node name="Tile6" parent="Deck/DeckMesh" instance=ExtResource("4_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, 4)
+[node name="Tile7" parent="Deck/DeckMesh" instance=ExtResource("4_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 4, 0, -4)
+[node name="Tile8" parent="Deck/DeckMesh" instance=ExtResource("4_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 4, 0, 0)
+[node name="Tile9" parent="Deck/DeckMesh" instance=ExtResource("4_floor")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 4, 0, 4)
+[node name="TargetStand" parent="." instance=ExtResource("6_stand")]
+transform = Transform3D(0.93969, 0, -0.34202, 0, 1.0, 0, 0.34202, 0, 0.93969, 2.2, 0, -4.4)
+[node name="YardCrate" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -3)
-mesh = SubResource("R4")
+[node name="CrateArt" parent="YardCrate" instance=ExtResource("3_crate")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+[node name="RefillBolt" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.2)
+[node name="BoltArt" parent="RefillBolt" instance=ExtResource("5_bolt")]
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 0, 0, 0)
+[node name="Halo" type="MeshInstance3D" parent="RefillBolt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+mesh = SubResource("HaloRing")
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("2_hud")

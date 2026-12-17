@@ -9,13 +9,16 @@ This is a starter, not a full game. The opener stays the main scene. The follow-
 - scenes/opener.tscn is the main scene. The layout lives here so the editor is not empty.
 - scenes/yard.tscn is the follow-on scene.
 - scripts/rules.gd holds the loop and the reject. Autowork tests this file. It does not need a window.
-- scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene.
+- scripts/presenter.gd reads input, runs the orbit view, and calls the rules. It looks up nodes in the scene (Walker, Walker/Look, ChaseEye, CrateMark, ReachRing, Hud) and plays the shot feedback.
+- scripts/rogue_look.gd poses the KayKit Rogue (clips from the Rig_Medium libraries) and holds the crossbow. scripts/deck_hud.gd builds the HUD. scripts/reach_ring.gd draws the 12 m ring. scripts/yard_look.gd shows the refill in the yard.
+- assets/ holds the CC0 art, sounds, and font. assets/CREDITS.md lists every file and its pack.
 - autoload/boot_guard.gd checks the input map, clamps volume to 0..1, and pauses on halt.
 - autoload/launch_events.gd sends session_start, boot_ok, first_input, session_end, and quit only after app_id and build_id are both set.
 - mcp/register.gd registers the game MCP tools.
 - tests/gdscript holds the Autowork tests.
 - tools/check_names.py fails if a gameplay declaration matches the source template.
 - docs/crash-reporting.md explains the sidecar.
+- tools/capture/capture.tscn plays a scripted demo of the loop and prints PASS or FAIL per step. It recorded docs/media/preview.mp4.
 
 ## Extend
 
